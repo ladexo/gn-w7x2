@@ -55,7 +55,7 @@ moonY+=(0.16-moonY)*.02;moon(W*.82,H*moonY,Math.min(W,H)*.07)}
 requestAnimationFrame(draw)}
 function star5(cx,cy,r,col){x.fillStyle=col;x.beginPath();for(let i=0;i<10;i++){const rr=i%2?r*.45:r,a=i*Math.PI/5-Math.PI/2;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill()}
 function moon(mx,my,r){const g=x.createRadialGradient(mx,my,r*.5,mx,my,r*3);g.addColorStop(0,'rgba(255,240,200,.35)');g.addColorStop(1,'rgba(255,240,200,0)');x.fillStyle=g;x.beginPath();x.arc(mx,my,r*3,0,6.28);x.fill();
-x.save();x.beginPath();x.rect(0,0,W,H);x.arc(mx+r*.45,my-r*.25,r*.9,0,6.28,true);x.clip('evenodd');x.fillStyle='#fff4d6';x.shadowColor='#fff4d6';x.shadowBlur=18;x.beginPath();x.arc(mx,my,r,0,6.28);x.fill();x.restore()}
+const mc=document.createElement('canvas'),mx2=mc.getContext('2d');mc.width=mc.height=Math.ceil(r*2.6);const o=r*1.3;mx2.clearRect(0,0,mc.width,mc.height);mx2.fillStyle='#fff4d6';mx2.beginPath();mx2.arc(o,o,r,0,6.28);mx2.fill();mx2.globalCompositeOperation='destination-out';mx2.beginPath();mx2.arc(o+r*.45,o-r*.25,r*.9,0,6.28);mx2.fill();x.drawImage(mc,mx-o,my-o)}
 requestAnimationFrame(draw);
 const $=id=>document.getElementById(id);
 function showLine(s){const l=$('line');l.style.opacity=0;setTimeout(()=>{l.textContent=s;l.style.opacity=1},250)}
